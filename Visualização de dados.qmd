@@ -1,0 +1,106 @@
+---
+title: "Visualização de dados do projeto"
+author: "Matilde reis (63899), Miriam Ivanović (63898), Miguel Alves (60220)"
+format: html
+editor: visual
+---
+
+## Leitura dos dados
+
+```{r}
+dados.pombos <- read_xlsx("EN_para_R.xlsx")
+
+head(dados.pombos)
+str(dados.pombos$Tipo_comida)
+summary(dados.pombos)
+
+
+knitr::kable(dados.pombos$`Distância_(cm)`)
+```
+
+## Gráficos
+
+### Visualização da distribuição da variável contínua
+
+```{r}
+plot(dados.pombos$`Distância_(cm)`~dados.pombos$ID,main="Distribuição da variável resposta",ylab="Distância (cm)",xlab="ID", col="lightblue4")
+```
+
+### Visualização da variável resposta em função das explicativas
+
+Distância \~ ruído
+
+```{r}
+par(mfrow=c(1,2))
+plot(dados.pombos$`Distância_(cm)`~dados.pombos$`Ruído_(dB)`,xlab="Ruído (dB)",ylab="Distância (cm)", col="blue4",main="Distância em função do ruído")
+boxplot(dados.pombos$`Distância_(cm)`~dados.pombos$`Ruído_(dB)`,xlab="Ruído (dB)",ylab="Distância (cm)")
+
+```
+
+Distância \~ tipo de comida
+
+```{r}
+boxplot(dados.pombos$`Distância_(cm)`~dados.pombos$Tipo_comida,xlab="",ylab="Distância (cm)",col=c("#DEB887","#FFD39B","#8B7355"),main="Distância em função do tipo de comida")
+abline(h=mediad)
+
+mediad <- mean(dados.pombos$`Distância_(cm)`)
+
+```
+
+Distância \~ altura do dia
+
+```{r}
+boxplot(dados.pombos$`Distância_(cm)`~dados.pombos$Altura_dia,xlab="",ylab="Distância (cm)",col=c("lightyellow","lightblue"),main="Distância em função da altura do dia")
+abline(h=mediad)
+```
+
+### Teste de hipóteses
+
+H0 -\> médias das distâncias são diferentes.
+
+H1 -\> médias das distâncias serão iguais.
+
+nível de significância -\> a = 0.01
+
+PRIMEIRO - teste de ajustamento à gaussianidade e à homocedastidade
+
+```{r}
+#para a gaussianidade vamos usar um teste ks - devemos standardizar?
+
+shapiro.test(dados.pombos$`Distância_(cm)`)
+#rejeitamos 
+
+#para testar homocedastidade vamos usar um teste de bartlett - maybe n é preciso?
+
+with(dados.pombos,bartlett.test(x=`Distância_(cm)`,g=Altura_dia)) #altura do dia
+with(dados.pombos,bartlett.test(x=`Distância_(cm)`,g=Tipo_comida)) #tipo de comida
+
+#como 
+```
+
+Para o caso das situações onde temos dois grupos diferentes apenas (manhã e tarde) podemos utilizar o t.test ou o wilcox (usar exact = TRUE!) (dependendo se as nossas amostras passarem aos testes anteriores ou não respetivamente). No caso das situações onde temos mais que dois grupos diferentes (decibeis e comida) podemos usar a ANOVA ou o Kruskal-Wallis test (dependendo se as nossas amostras passarem aos testes anteriores ou não).
+
+Altura do dia
+
+```{r}
+wilcox.test(dados.pombos$`Distância_(cm)`~dados.pombos$Altura_dia)
+```
+
+Ruído
+
+```{r}
+kruskal.test(dados.pombos$`Distância_(cm)`~dados.pombos$`Ruído_(dB)`)
+```
+
+Comida
+
+```{r}
+kruskal.test(dados.pombos$`Distância_(cm)`~dados.pombos$Tipo_comida) #rejeitamos H0
+```
+
+se forem rejeitados no caso das anovas/kw, podemos fazer testes de multiple comparisons (tukey ou dunn respetivamente) - que densidades são diferentes?
+
+```{r}
+library(dunn.test)
+with(dados.pombos,dunn.test(x=`Distância_(cm)`,g=Tipo_comida))
+```
