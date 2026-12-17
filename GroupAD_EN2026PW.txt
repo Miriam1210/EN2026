@@ -1,0 +1,14 @@
+Fatores que possam influenciar o quanto os pombos deixam os humanos chegarem perto enquanto se alimentam.
+O quão estão os pombos habituados à presença humana e qual o efeito no seu comportamento e alimentação?
+Miriam Ivanović (63898), Miguel Alves (60220) e Matilde Reis (63899)
+Jardim Mário Soares, Campo grande, Portugal
+12-11-2026, 23-11-2026, 05-12-2026
+ID, altdia, comida, grupo, ruido, dist
+ID do indivíduo
+Altura do dia da amostra 
+Tipo de comida fornecido
+Grupo a que pertencia cada indivíduo
+Ruído (dB) no local 
+Distância a que nós estávamos do indivíduo quando este deixou de comer
+145
+Note-se que o ruído não foi recolhido em conjunto com o resto das variáveis (quando mudámos a variável já tínhamos recolhido as amostras).
